@@ -34,14 +34,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: frontend
+        working-directory: frontend/vue-project
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: lts/*
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: frontend/vue-project/package-lock.json
       - run: npm ci
       # В шаблоне create-vue скрипт lint обычно запускает eslint с --fix.
       # В CI лучше проверка без правки файлов: при необходимости добавьте скрипт lint:ci.
