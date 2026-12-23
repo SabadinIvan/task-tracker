@@ -1,3 +1,22 @@
 spring:
   application:
     name: tracker
+
+server:
+  port: ${SERVER_PORT:8082}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # открывает по HTTP только эндпоинт health (остальные, включая info, env, metrics, остаются закрытыми)
+        include: health
+  endpoint:
+    health:
+      probes:
+        # обязателен, если приложение запускается вне Kubernetes
+        # Без него Spring Boot не регистрирует отдельные группы проверок liveness и readiness
+        # После включения станут доступны эндпоинты:
+        # GET /actuator/health/liveness
+        # GET /actuator/health/readiness
+        enabled: true
